@@ -64,4 +64,4 @@ if (!parsed.success) {
 }
 
 export const env = parsed.data;
-export type Env = z.infer<typeof envSchema>;
+export type env = z.infer<typeof envSchema>;
