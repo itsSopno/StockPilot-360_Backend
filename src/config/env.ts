@@ -8,7 +8,7 @@ const envSchema = z.object({
      */
     NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
     PORT: z.coerce.number().int().positive().default(5000),
-    LOG_Level: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace',]).default('info'),
+    LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace',]).default('info'),
     APP_NAME: z.string().min(1).default('StockPilot 360 API'),
     CORS_ORIGIN: z.string().min(1).default('http://localhost:3000'),
 
@@ -24,9 +24,9 @@ const envSchema = z.object({
      */
 
     JWT_ACCESS_SECRET: z.string().min(32, 'Access secret must be at least 32 chasrecter'),
-    JWT_REFERSH_SECRET: z.string().min(32, 'Refresh secret must be at least 32 charecters'),
+    JWT_REFRESH_SECRET: z.string().min(32, 'Refresh secret must be at least 32 charecters'),
     JWT_ACCESS_EXPIRES_IN: z.string().default('15m'),
-    JWT_RFERSG_EXPRIRE: z.string().default('7'),
+    JWT_RFERSG_EXPRIRE_IN: z.string().default('7d'),
 
     /**
      * name : z.coerce.boolean concept
@@ -51,7 +51,7 @@ const envSchema = z.object({
     SMTP_PORT: z.coerce.number().int().positive().optional(),
     SMTP_USER: z.string().optional(),
     SMTP_PASS: z.string().optional(),
-    EMAIL_FORM: z.string().email().optional(),
+    EMAIL_FROM: z.string().email().optional(),
 });
 
 const parsed = envSchema.safeParse(process.env);
@@ -64,4 +64,4 @@ if (!parsed.success) {
 }
 
 export const env = parsed.data;
-export type Env = z.infer<typeof envSchema>;
+export type env = z.infer<typeof envSchema>;
