@@ -1,4 +1,32 @@
-import { Router } from "express";
-import { healthRouter } from '../modules/health/health.routes.js'
+import { Router } from 'express';
+import { auditRouter } from '../modules/audit/audit.routes.js';
+import { authRouter } from '../modules/auth/auth.routes.js';
+import { financeRouter } from '../modules/finance/finance.routes.js';
+import { healthRouter } from '../modules/health/health.routes.js';
+import { intelligenceRouter } from '../modules/intelligence/intelligence.routes.js';
+import { inventoryRouter } from '../modules/inventory/inventory.routes.js';
+import { organizationsRouter } from '../modules/organizations/organizations.routes.js';
+import { procurementRouter } from '../modules/procurement/procurement.routes.js';
+import { productsRouter } from '../modules/products/products.routes.js';
+import { salesRouter } from '../modules/sales/sales.routes.js';
+import { subscriptionsRouter } from '../modules/subscriptions/subscriptions.routes.js';
+import { transfersRouter } from '../modules/transfers/transfers.routes.js';
+import { usersRouter } from '../modules/users/users.routes.js';
+import { warehousesRouter } from '../modules/warehouses/warehouses.routes.js';
+
 export const apiRouter = Router();
+
 apiRouter.use('/health', healthRouter);
+apiRouter.use('/auth', authRouter);
+apiRouter.use('/organizations', organizationsRouter);
+apiRouter.use('/subscriptions', subscriptionsRouter);
+apiRouter.use('/users', usersRouter);
+apiRouter.use('/products', productsRouter);
+apiRouter.use('/warehouses', warehousesRouter);
+apiRouter.use('/inventory', inventoryRouter);
+apiRouter.use('/transfers', transfersRouter);
+apiRouter.use('/procurement', procurementRouter);
+apiRouter.use('/sales', salesRouter);
+apiRouter.use('/finance', financeRouter);
+apiRouter.use('/intelligence', intelligenceRouter);
+apiRouter.use('/audit', auditRouter);

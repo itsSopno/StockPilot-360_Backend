@@ -5,6 +5,7 @@ import helmet from 'helmet';
 import { pinoHttp } from 'pino-http';
 import { env } from './config/env.js';
 import { logger } from './config/logger.js';
+import { setupSwagger } from './config/swagger.js';
 import { errorHandler, notFoundHandler } from './common/middleware/error-handler.js';
 import { apiRouter } from './routes/index.js';
 
@@ -32,6 +33,9 @@ app.use(
     logger,
   }),
 );
+
+// Swagger / OpenAPI docs
+setupSwagger(app);
 
 // API routes
 app.use('/api/v1', apiRouter);
