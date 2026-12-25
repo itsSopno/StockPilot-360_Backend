@@ -11,6 +11,7 @@ export default defineConfig({
   schema: './src/db/schema/index.ts',
   out: './drizzle',
   dialect: 'postgresql',
+  schemaFilter: ['stockpilot'],
   dbCredentials: {
     url: migrationUrl,
   },

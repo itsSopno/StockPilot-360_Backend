@@ -2,18 +2,17 @@ import {
   boolean,
   integer,
   numeric,
-  pgEnum,
-  pgTable,
   text,
   timestamp,
   uuid,
 } from 'drizzle-orm/pg-core';
+import { stockpilotSchema } from './pg-schema.js';
 
 // Organization lifecycle: ACTIVE -> SUSPENDED -> ACTIVE (reactivated)
-export const orgStatusEnum = pgEnum('org_status', ['ACTIVE', 'SUSPENDED']);
+export const orgStatusEnum = stockpilotSchema.enum('org_status', ['ACTIVE', 'SUSPENDED']);
 
 // Subscription lifecycle: TRIAL -> ACTIVE -> EXPIRED / CANCELLED
-export const subscriptionStatusEnum = pgEnum('subscription_status', [
+export const subscriptionStatusEnum = stockpilotSchema.enum('subscription_status', [
   'TRIAL',
   'ACTIVE',
   'EXPIRED',
@@ -21,7 +20,7 @@ export const subscriptionStatusEnum = pgEnum('subscription_status', [
 ]);
 
 // 1. Subscription plans (global table — shared across all tenants)
-export const plans = pgTable('plans', {
+export const plans = stockpilotSchema.table('plans', {
   id: uuid('id').defaultRandom().primaryKey(),
   code: text('code').notNull().unique(), // e.g. FREE_TRIAL, STARTER, PRO
   name: text('name').notNull(),
@@ -34,7 +33,7 @@ export const plans = pgTable('plans', {
 });
 
 // 2. Organizations (each organization = one isolated tenant!)
-export const organizations = pgTable('organizations', {
+export const organizations = stockpilotSchema.table('organizations', {
   id: uuid('id').defaultRandom().primaryKey(),
   name: text('name').notNull(),
   email: text('email').notNull().unique(), // BB-02: prevents duplicate org email
@@ -57,7 +56,7 @@ export const organizations = pgTable('organizations', {
 });
 
 // 3. Subscriptions (one active subscription record per organization)
-export const subscriptions = pgTable('subscriptions', {
+export const subscriptions = stockpilotSchema.table('subscriptions', {
   id: uuid('id').defaultRandom().primaryKey(),
   organizationId: uuid('organization_id')
     .notNull()

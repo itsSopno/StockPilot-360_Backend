@@ -1,23 +1,22 @@
 import {
   numeric,
-  pgEnum,
-  pgTable,
   text,
   timestamp,
   uuid,
 } from 'drizzle-orm/pg-core';
 import { users } from './auth.schema.js';
 import { products, warehouses } from './inventory.schema.js';
+import { stockpilotSchema } from './pg-schema.js';
 import { organizations } from './platform.schema.js';
 
-export const poStatusEnum = pgEnum('po_status', [
+export const poStatusEnum = stockpilotSchema.enum('po_status', [
   'ORDERED',
   'PARTIALLY_RECEIVED',
   'RECEIVED',
   'CANCELLED',
 ]);
 
-export const soStatusEnum = pgEnum('so_status', [
+export const soStatusEnum = stockpilotSchema.enum('so_status', [
   'DRAFT',
   'RESERVED',
   'PARTIALLY_FULFILLED',
@@ -25,7 +24,7 @@ export const soStatusEnum = pgEnum('so_status', [
   'CANCELLED',
 ]);
 
-export const transferStatusEnum = pgEnum('transfer_status', [
+export const transferStatusEnum = stockpilotSchema.enum('transfer_status', [
   'REQUESTED',
   'APPROVED',
   'DISPATCHED',
@@ -35,7 +34,7 @@ export const transferStatusEnum = pgEnum('transfer_status', [
 ]);
 
 // 1. Suppliers
-export const suppliers = pgTable('suppliers', {
+export const suppliers = stockpilotSchema.table('suppliers', {
   id: uuid('id').defaultRandom().primaryKey(),
   organizationId: uuid('organization_id')
     .notNull()
@@ -51,7 +50,7 @@ export const suppliers = pgTable('suppliers', {
 });
 
 // 2. Purchase Orders & Line Items
-export const purchaseOrders = pgTable('purchase_orders', {
+export const purchaseOrders = stockpilotSchema.table('purchase_orders', {
   id: uuid('id').defaultRandom().primaryKey(),
   organizationId: uuid('organization_id')
     .notNull()
@@ -71,7 +70,7 @@ export const purchaseOrders = pgTable('purchase_orders', {
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 });
 
-export const purchaseOrderItems = pgTable('purchase_order_items', {
+export const purchaseOrderItems = stockpilotSchema.table('purchase_order_items', {
   id: uuid('id').defaultRandom().primaryKey(),
   purchaseOrderId: uuid('purchase_order_id')
     .notNull()
@@ -85,7 +84,7 @@ export const purchaseOrderItems = pgTable('purchase_order_items', {
 });
 
 // 3. Goods Received Notes (GRN) — records each partial or full receipt
-export const goodsReceivedNotes = pgTable('goods_received_notes', {
+export const goodsReceivedNotes = stockpilotSchema.table('goods_received_notes', {
   id: uuid('id').defaultRandom().primaryKey(),
   organizationId: uuid('organization_id')
     .notNull()
@@ -101,7 +100,7 @@ export const goodsReceivedNotes = pgTable('goods_received_notes', {
 });
 
 // 4. Sales Orders & Line Items
-export const salesOrders = pgTable('sales_orders', {
+export const salesOrders = stockpilotSchema.table('sales_orders', {
   id: uuid('id').defaultRandom().primaryKey(),
   organizationId: uuid('organization_id')
     .notNull()
@@ -119,7 +118,7 @@ export const salesOrders = pgTable('sales_orders', {
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 });
 
-export const salesOrderItems = pgTable('sales_order_items', {
+export const salesOrderItems = stockpilotSchema.table('sales_order_items', {
   id: uuid('id').defaultRandom().primaryKey(),
   salesOrderId: uuid('sales_order_id')
     .notNull()
@@ -135,7 +134,7 @@ export const salesOrderItems = pgTable('sales_order_items', {
 });
 
 // 5. Inter-Warehouse Transfers
-export const stockTransfers = pgTable('stock_transfers', {
+export const stockTransfers = stockpilotSchema.table('stock_transfers', {
   id: uuid('id').defaultRandom().primaryKey(),
   organizationId: uuid('organization_id')
     .notNull()
@@ -155,7 +154,7 @@ export const stockTransfers = pgTable('stock_transfers', {
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 });
 
-export const stockTransferItems = pgTable('stock_transfer_items', {
+export const stockTransferItems = stockpilotSchema.table('stock_transfer_items', {
   id: uuid('id').defaultRandom().primaryKey(),
   transferId: uuid('transfer_id')
     .notNull()

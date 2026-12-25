@@ -1,16 +1,15 @@
 import {
   boolean,
   integer,
-  pgEnum,
-  pgTable,
   text,
   timestamp,
   uuid,
 } from 'drizzle-orm/pg-core';
+import { stockpilotSchema } from './pg-schema.js';
 import { organizations } from './platform.schema.js';
 
 // All suggested roles from PDF Section 4B
-export const userRoleEnum = pgEnum('user_role', [
+export const userRoleEnum = stockpilotSchema.enum('user_role', [
   'SUPER_ADMIN',
   'ORG_OWNER',
   'ORG_ADMIN',
@@ -23,7 +22,7 @@ export const userRoleEnum = pgEnum('user_role', [
 ]);
 
 // Users table (organizationId is NULL only for platform SUPER_ADMIN)
-export const users = pgTable('users', {
+export const users = stockpilotSchema.table('users', {
   id: uuid('id').defaultRandom().primaryKey(),
   organizationId: uuid('organization_id').references(() => organizations.id, {
     onDelete: 'cascade',
@@ -44,7 +43,7 @@ export const users = pgTable('users', {
 });
 
 // Active sessions (for refresh tokens & clean logout/revoke)
-export const sessions = pgTable('sessions', {
+export const sessions = stockpilotSchema.table('sessions', {
   id: uuid('id').defaultRandom().primaryKey(),
   userId: uuid('user_id')
     .notNull()
