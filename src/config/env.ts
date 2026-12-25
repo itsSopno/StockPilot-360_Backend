@@ -26,7 +26,7 @@ const envSchema = z.object({
     JWT_ACCESS_SECRET: z.string().min(32, 'Access secret must be at least 32 chasrecter'),
     JWT_REFRESH_SECRET: z.string().min(32, 'Refresh secret must be at least 32 charecters'),
     JWT_ACCESS_EXPIRES_IN: z.string().default('15m'),
-    JWT_RFERSG_EXPRIRE_IN: z.string().default('7d'),
+    JWT_REFRESH_EXPIRES_IN: z.string().default('7d'),
 
     /**
      * name : z.coerce.boolean concept
@@ -64,4 +64,4 @@ if (!parsed.success) {
 }
 
 export const env = parsed.data;
-export type env = z.infer<typeof envSchema>;
+export type Env = z.infer<typeof envSchema>;
