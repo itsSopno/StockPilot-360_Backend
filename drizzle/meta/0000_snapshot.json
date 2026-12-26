@@ -1,12 +1,12 @@
 {
-  "id": "0d60a6f6-2386-4da9-a06f-cc433758d89b",
+  "id": "4917bb7e-9af0-4d73-b84b-ac025797cd4e",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
-    "public.organizations": {
+    "stockpilot.organizations": {
       "name": "organizations",
-      "schema": "",
+      "schema": "stockpilot",
       "columns": {
         "id": {
           "name": "id",
@@ -37,7 +37,7 @@
         "status": {
           "name": "status",
           "type": "org_status",
-          "typeSchema": "public",
+          "typeSchema": "stockpilot",
           "primaryKey": false,
           "notNull": true,
           "default": "'ACTIVE'"
@@ -121,9 +121,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.plans": {
+    "stockpilot.plans": {
       "name": "plans",
-      "schema": "",
+      "schema": "stockpilot",
       "columns": {
         "id": {
           "name": "id",
@@ -200,9 +200,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.subscriptions": {
+    "stockpilot.subscriptions": {
       "name": "subscriptions",
-      "schema": "",
+      "schema": "stockpilot",
       "columns": {
         "id": {
           "name": "id",
@@ -226,7 +226,7 @@
         "status": {
           "name": "status",
           "type": "subscription_status",
-          "typeSchema": "public",
+          "typeSchema": "stockpilot",
           "primaryKey": false,
           "notNull": true,
           "default": "'TRIAL'"
@@ -271,6 +271,7 @@
           "name": "subscriptions_organization_id_organizations_id_fk",
           "tableFrom": "subscriptions",
           "tableTo": "organizations",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "organization_id"
           ],
@@ -284,6 +285,7 @@
           "name": "subscriptions_plan_id_plans_id_fk",
           "tableFrom": "subscriptions",
           "tableTo": "plans",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "plan_id"
           ],
@@ -308,9 +310,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.sessions": {
+    "stockpilot.sessions": {
       "name": "sessions",
-      "schema": "",
+      "schema": "stockpilot",
       "columns": {
         "id": {
           "name": "id",
@@ -369,6 +371,7 @@
           "name": "sessions_user_id_users_id_fk",
           "tableFrom": "sessions",
           "tableTo": "users",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "user_id"
           ],
@@ -385,9 +388,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.users": {
+    "stockpilot.users": {
       "name": "users",
-      "schema": "",
+      "schema": "stockpilot",
       "columns": {
         "id": {
           "name": "id",
@@ -423,7 +426,7 @@
         "role": {
           "name": "role",
           "type": "user_role",
-          "typeSchema": "public",
+          "typeSchema": "stockpilot",
           "primaryKey": false,
           "notNull": true,
           "default": "'ORG_OWNER'"
@@ -476,6 +479,7 @@
           "name": "users_organization_id_organizations_id_fk",
           "tableFrom": "users",
           "tableTo": "organizations",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "organization_id"
           ],
@@ -500,9 +504,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.categories": {
+    "stockpilot.categories": {
       "name": "categories",
-      "schema": "",
+      "schema": "stockpilot",
       "columns": {
         "id": {
           "name": "id",
@@ -565,6 +569,7 @@
           "name": "categories_organization_id_organizations_id_fk",
           "tableFrom": "categories",
           "tableTo": "organizations",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "organization_id"
           ],
@@ -581,9 +586,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.product_batches": {
+    "stockpilot.product_batches": {
       "name": "product_batches",
-      "schema": "",
+      "schema": "stockpilot",
       "columns": {
         "id": {
           "name": "id",
@@ -691,6 +696,7 @@
           "name": "product_batches_organization_id_organizations_id_fk",
           "tableFrom": "product_batches",
           "tableTo": "organizations",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "organization_id"
           ],
@@ -704,6 +710,7 @@
           "name": "product_batches_product_id_products_id_fk",
           "tableFrom": "product_batches",
           "tableTo": "products",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "product_id"
           ],
@@ -717,6 +724,7 @@
           "name": "product_batches_warehouse_id_warehouses_id_fk",
           "tableFrom": "product_batches",
           "tableTo": "warehouses",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "warehouse_id"
           ],
@@ -733,9 +741,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.products": {
+    "stockpilot.products": {
       "name": "products",
-      "schema": "",
+      "schema": "stockpilot",
       "columns": {
         "id": {
           "name": "id",
@@ -878,6 +886,7 @@
           "name": "products_organization_id_organizations_id_fk",
           "tableFrom": "products",
           "tableTo": "organizations",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "organization_id"
           ],
@@ -891,6 +900,7 @@
           "name": "products_category_id_categories_id_fk",
           "tableFrom": "products",
           "tableTo": "categories",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "category_id"
           ],
@@ -907,9 +917,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.stock_balances": {
+    "stockpilot.stock_balances": {
       "name": "stock_balances",
-      "schema": "",
+      "schema": "stockpilot",
       "columns": {
         "id": {
           "name": "id",
@@ -1020,6 +1030,7 @@
           "name": "stock_balances_organization_id_organizations_id_fk",
           "tableFrom": "stock_balances",
           "tableTo": "organizations",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "organization_id"
           ],
@@ -1033,6 +1044,7 @@
           "name": "stock_balances_product_id_products_id_fk",
           "tableFrom": "stock_balances",
           "tableTo": "products",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "product_id"
           ],
@@ -1046,6 +1058,7 @@
           "name": "stock_balances_warehouse_id_warehouses_id_fk",
           "tableFrom": "stock_balances",
           "tableTo": "warehouses",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "warehouse_id"
           ],
@@ -1062,9 +1075,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.stock_movements": {
+    "stockpilot.stock_movements": {
       "name": "stock_movements",
-      "schema": "",
+      "schema": "stockpilot",
       "columns": {
         "id": {
           "name": "id",
@@ -1094,7 +1107,7 @@
         "type": {
           "name": "type",
           "type": "movement_type",
-          "typeSchema": "public",
+          "typeSchema": "stockpilot",
           "primaryKey": false,
           "notNull": true
         },
@@ -1149,6 +1162,7 @@
           "name": "stock_movements_organization_id_organizations_id_fk",
           "tableFrom": "stock_movements",
           "tableTo": "organizations",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "organization_id"
           ],
@@ -1162,6 +1176,7 @@
           "name": "stock_movements_product_id_products_id_fk",
           "tableFrom": "stock_movements",
           "tableTo": "products",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "product_id"
           ],
@@ -1175,6 +1190,7 @@
           "name": "stock_movements_warehouse_id_warehouses_id_fk",
           "tableFrom": "stock_movements",
           "tableTo": "warehouses",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "warehouse_id"
           ],
@@ -1188,6 +1204,7 @@
           "name": "stock_movements_created_by_users_id_fk",
           "tableFrom": "stock_movements",
           "tableTo": "users",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "created_by"
           ],
@@ -1204,9 +1221,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.warehouses": {
+    "stockpilot.warehouses": {
       "name": "warehouses",
-      "schema": "",
+      "schema": "stockpilot",
       "columns": {
         "id": {
           "name": "id",
@@ -1289,6 +1306,7 @@
           "name": "warehouses_organization_id_organizations_id_fk",
           "tableFrom": "warehouses",
           "tableTo": "organizations",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "organization_id"
           ],
@@ -1305,9 +1323,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.goods_received_notes": {
+    "stockpilot.goods_received_notes": {
       "name": "goods_received_notes",
-      "schema": "",
+      "schema": "stockpilot",
       "columns": {
         "id": {
           "name": "id",
@@ -1366,6 +1384,7 @@
           "name": "goods_received_notes_organization_id_organizations_id_fk",
           "tableFrom": "goods_received_notes",
           "tableTo": "organizations",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "organization_id"
           ],
@@ -1379,6 +1398,7 @@
           "name": "goods_received_notes_purchase_order_id_purchase_orders_id_fk",
           "tableFrom": "goods_received_notes",
           "tableTo": "purchase_orders",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "purchase_order_id"
           ],
@@ -1392,6 +1412,7 @@
           "name": "goods_received_notes_received_by_users_id_fk",
           "tableFrom": "goods_received_notes",
           "tableTo": "users",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "received_by"
           ],
@@ -1408,9 +1429,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.purchase_order_items": {
+    "stockpilot.purchase_order_items": {
       "name": "purchase_order_items",
-      "schema": "",
+      "schema": "stockpilot",
       "columns": {
         "id": {
           "name": "id",
@@ -1457,6 +1478,7 @@
           "name": "purchase_order_items_purchase_order_id_purchase_orders_id_fk",
           "tableFrom": "purchase_order_items",
           "tableTo": "purchase_orders",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "purchase_order_id"
           ],
@@ -1470,6 +1492,7 @@
           "name": "purchase_order_items_product_id_products_id_fk",
           "tableFrom": "purchase_order_items",
           "tableTo": "products",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "product_id"
           ],
@@ -1486,9 +1509,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.purchase_orders": {
+    "stockpilot.purchase_orders": {
       "name": "purchase_orders",
-      "schema": "",
+      "schema": "stockpilot",
       "columns": {
         "id": {
           "name": "id",
@@ -1524,7 +1547,7 @@
         "status": {
           "name": "status",
           "type": "po_status",
-          "typeSchema": "public",
+          "typeSchema": "stockpilot",
           "primaryKey": false,
           "notNull": true,
           "default": "'ORDERED'"
@@ -1569,6 +1592,7 @@
           "name": "purchase_orders_organization_id_organizations_id_fk",
           "tableFrom": "purchase_orders",
           "tableTo": "organizations",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "organization_id"
           ],
@@ -1582,6 +1606,7 @@
           "name": "purchase_orders_supplier_id_suppliers_id_fk",
           "tableFrom": "purchase_orders",
           "tableTo": "suppliers",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "supplier_id"
           ],
@@ -1595,6 +1620,7 @@
           "name": "purchase_orders_warehouse_id_warehouses_id_fk",
           "tableFrom": "purchase_orders",
           "tableTo": "warehouses",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "warehouse_id"
           ],
@@ -1608,6 +1634,7 @@
           "name": "purchase_orders_created_by_users_id_fk",
           "tableFrom": "purchase_orders",
           "tableTo": "users",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "created_by"
           ],
@@ -1624,9 +1651,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.sales_order_items": {
+    "stockpilot.sales_order_items": {
       "name": "sales_order_items",
-      "schema": "",
+      "schema": "stockpilot",
       "columns": {
         "id": {
           "name": "id",
@@ -1687,6 +1714,7 @@
           "name": "sales_order_items_sales_order_id_sales_orders_id_fk",
           "tableFrom": "sales_order_items",
           "tableTo": "sales_orders",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "sales_order_id"
           ],
@@ -1700,6 +1728,7 @@
           "name": "sales_order_items_product_id_products_id_fk",
           "tableFrom": "sales_order_items",
           "tableTo": "products",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "product_id"
           ],
@@ -1716,9 +1745,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.sales_orders": {
+    "stockpilot.sales_orders": {
       "name": "sales_orders",
-      "schema": "",
+      "schema": "stockpilot",
       "columns": {
         "id": {
           "name": "id",
@@ -1754,7 +1783,7 @@
         "status": {
           "name": "status",
           "type": "so_status",
-          "typeSchema": "public",
+          "typeSchema": "stockpilot",
           "primaryKey": false,
           "notNull": true,
           "default": "'DRAFT'"
@@ -1799,6 +1828,7 @@
           "name": "sales_orders_organization_id_organizations_id_fk",
           "tableFrom": "sales_orders",
           "tableTo": "organizations",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "organization_id"
           ],
@@ -1812,6 +1842,7 @@
           "name": "sales_orders_warehouse_id_warehouses_id_fk",
           "tableFrom": "sales_orders",
           "tableTo": "warehouses",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "warehouse_id"
           ],
@@ -1825,6 +1856,7 @@
           "name": "sales_orders_created_by_users_id_fk",
           "tableFrom": "sales_orders",
           "tableTo": "users",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "created_by"
           ],
@@ -1841,9 +1873,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.stock_transfer_items": {
+    "stockpilot.stock_transfer_items": {
       "name": "stock_transfer_items",
-      "schema": "",
+      "schema": "stockpilot",
       "columns": {
         "id": {
           "name": "id",
@@ -1898,6 +1930,7 @@
           "name": "stock_transfer_items_transfer_id_stock_transfers_id_fk",
           "tableFrom": "stock_transfer_items",
           "tableTo": "stock_transfers",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "transfer_id"
           ],
@@ -1911,6 +1944,7 @@
           "name": "stock_transfer_items_product_id_products_id_fk",
           "tableFrom": "stock_transfer_items",
           "tableTo": "products",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "product_id"
           ],
@@ -1927,9 +1961,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.stock_transfers": {
+    "stockpilot.stock_transfers": {
       "name": "stock_transfers",
-      "schema": "",
+      "schema": "stockpilot",
       "columns": {
         "id": {
           "name": "id",
@@ -1965,7 +1999,7 @@
         "status": {
           "name": "status",
           "type": "transfer_status",
-          "typeSchema": "public",
+          "typeSchema": "stockpilot",
           "primaryKey": false,
           "notNull": true,
           "default": "'REQUESTED'"
@@ -2009,6 +2043,7 @@
           "name": "stock_transfers_organization_id_organizations_id_fk",
           "tableFrom": "stock_transfers",
           "tableTo": "organizations",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "organization_id"
           ],
@@ -2022,6 +2057,7 @@
           "name": "stock_transfers_from_warehouse_id_warehouses_id_fk",
           "tableFrom": "stock_transfers",
           "tableTo": "warehouses",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "from_warehouse_id"
           ],
@@ -2035,6 +2071,7 @@
           "name": "stock_transfers_to_warehouse_id_warehouses_id_fk",
           "tableFrom": "stock_transfers",
           "tableTo": "warehouses",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "to_warehouse_id"
           ],
@@ -2048,6 +2085,7 @@
           "name": "stock_transfers_requested_by_users_id_fk",
           "tableFrom": "stock_transfers",
           "tableTo": "users",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "requested_by"
           ],
@@ -2061,6 +2099,7 @@
           "name": "stock_transfers_approved_by_users_id_fk",
           "tableFrom": "stock_transfers",
           "tableTo": "users",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "approved_by"
           ],
@@ -2077,9 +2116,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.suppliers": {
+    "stockpilot.suppliers": {
       "name": "suppliers",
-      "schema": "",
+      "schema": "stockpilot",
       "columns": {
         "id": {
           "name": "id",
@@ -2152,6 +2191,7 @@
           "name": "suppliers_organization_id_organizations_id_fk",
           "tableFrom": "suppliers",
           "tableTo": "organizations",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "organization_id"
           ],
@@ -2168,9 +2208,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.audit_logs": {
+    "stockpilot.audit_logs": {
       "name": "audit_logs",
-      "schema": "",
+      "schema": "stockpilot",
       "columns": {
         "id": {
           "name": "id",
@@ -2236,6 +2276,7 @@
           "name": "audit_logs_organization_id_organizations_id_fk",
           "tableFrom": "audit_logs",
           "tableTo": "organizations",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "organization_id"
           ],
@@ -2249,6 +2290,7 @@
           "name": "audit_logs_user_id_users_id_fk",
           "tableFrom": "audit_logs",
           "tableTo": "users",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "user_id"
           ],
@@ -2265,9 +2307,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.fifo_cost_layers": {
+    "stockpilot.fifo_cost_layers": {
       "name": "fifo_cost_layers",
-      "schema": "",
+      "schema": "stockpilot",
       "columns": {
         "id": {
           "name": "id",
@@ -2332,6 +2374,7 @@
           "name": "fifo_cost_layers_organization_id_organizations_id_fk",
           "tableFrom": "fifo_cost_layers",
           "tableTo": "organizations",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "organization_id"
           ],
@@ -2345,6 +2388,7 @@
           "name": "fifo_cost_layers_product_id_products_id_fk",
           "tableFrom": "fifo_cost_layers",
           "tableTo": "products",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "product_id"
           ],
@@ -2358,6 +2402,7 @@
           "name": "fifo_cost_layers_warehouse_id_warehouses_id_fk",
           "tableFrom": "fifo_cost_layers",
           "tableTo": "warehouses",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "warehouse_id"
           ],
@@ -2374,9 +2419,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.financial_entries": {
+    "stockpilot.financial_entries": {
       "name": "financial_entries",
-      "schema": "",
+      "schema": "stockpilot",
       "columns": {
         "id": {
           "name": "id",
@@ -2459,6 +2504,7 @@
           "name": "financial_entries_organization_id_organizations_id_fk",
           "tableFrom": "financial_entries",
           "tableTo": "organizations",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "organization_id"
           ],
@@ -2472,6 +2518,7 @@
           "name": "financial_entries_product_id_products_id_fk",
           "tableFrom": "financial_entries",
           "tableTo": "products",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "product_id"
           ],
@@ -2485,6 +2532,7 @@
           "name": "financial_entries_warehouse_id_warehouses_id_fk",
           "tableFrom": "financial_entries",
           "tableTo": "warehouses",
+          "schemaTo": "stockpilot",
           "columnsFrom": [
             "warehouse_id"
           ],
@@ -2503,17 +2551,17 @@
     }
   },
   "enums": {
-    "public.org_status": {
+    "stockpilot.org_status": {
       "name": "org_status",
-      "schema": "public",
+      "schema": "stockpilot",
       "values": [
         "ACTIVE",
         "SUSPENDED"
       ]
     },
-    "public.subscription_status": {
+    "stockpilot.subscription_status": {
       "name": "subscription_status",
-      "schema": "public",
+      "schema": "stockpilot",
       "values": [
         "TRIAL",
         "ACTIVE",
@@ -2521,9 +2569,9 @@
         "CANCELLED"
       ]
     },
-    "public.user_role": {
+    "stockpilot.user_role": {
       "name": "user_role",
-      "schema": "public",
+      "schema": "stockpilot",
       "values": [
         "SUPER_ADMIN",
         "ORG_OWNER",
@@ -2536,9 +2584,9 @@
         "AUDITOR"
       ]
     },
-    "public.movement_type": {
+    "stockpilot.movement_type": {
       "name": "movement_type",
-      "schema": "public",
+      "schema": "stockpilot",
       "values": [
         "PURCHASE_RECEIPT",
         "SALE_RESERVE",
@@ -2555,9 +2603,9 @@
         "EXPIRED_MARK"
       ]
     },
-    "public.po_status": {
+    "stockpilot.po_status": {
       "name": "po_status",
-      "schema": "public",
+      "schema": "stockpilot",
       "values": [
         "ORDERED",
         "PARTIALLY_RECEIVED",
@@ -2565,9 +2613,9 @@
         "CANCELLED"
       ]
     },
-    "public.so_status": {
+    "stockpilot.so_status": {
       "name": "so_status",
-      "schema": "public",
+      "schema": "stockpilot",
       "values": [
         "DRAFT",
         "RESERVED",
@@ -2576,9 +2624,9 @@
         "CANCELLED"
       ]
     },
-    "public.transfer_status": {
+    "stockpilot.transfer_status": {
       "name": "transfer_status",
-      "schema": "public",
+      "schema": "stockpilot",
       "values": [
         "REQUESTED",
         "APPROVED",
@@ -2589,7 +2637,9 @@
       ]
     }
   },
-  "schemas": {},
+  "schemas": {
+    "stockpilot": "stockpilot"
+  },
   "sequences": {},
   "roles": {},
   "policies": {},

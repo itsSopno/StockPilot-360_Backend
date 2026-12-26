@@ -1,18 +1,18 @@
 import {
   jsonb,
   numeric,
-  pgTable,
   text,
   timestamp,
   uuid,
 } from 'drizzle-orm/pg-core';
 import { users } from './auth.schema.js';
 import { products, warehouses } from './inventory.schema.js';
+import { stockpilotSchema } from './pg-schema.js';
 import { organizations } from './platform.schema.js';
 
 // 1. FIFO cost layers — one row per purchase receipt batch
 // Oldest layer (earliest receivedAt) is consumed first when issuing stock!
-export const fifoCostLayers = pgTable('fifo_cost_layers', {
+export const fifoCostLayers = stockpilotSchema.table('fifo_cost_layers', {
   id: uuid('id').defaultRandom().primaryKey(),
   organizationId: uuid('organization_id')
     .notNull()
@@ -31,7 +31,7 @@ export const fifoCostLayers = pgTable('fifo_cost_layers', {
 });
 
 // 2. Financial COGS & Gross Profit entries (recorded on every sales dispatch)
-export const financialEntries = pgTable('financial_entries', {
+export const financialEntries = stockpilotSchema.table('financial_entries', {
   id: uuid('id').defaultRandom().primaryKey(),
   organizationId: uuid('organization_id')
     .notNull()
@@ -53,7 +53,7 @@ export const financialEntries = pgTable('financial_entries', {
 });
 
 // 3. Immutable audit logs for critical inventory & administrative actions
-export const auditLogs = pgTable('audit_logs', {
+export const auditLogs = stockpilotSchema.table('audit_logs', {
   id: uuid('id').defaultRandom().primaryKey(),
   organizationId: uuid('organization_id').references(() => organizations.id, {
     onDelete: 'cascade',
